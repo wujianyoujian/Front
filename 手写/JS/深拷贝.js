@@ -181,7 +181,7 @@ function deepClone5(val, map = new WeapMap) {
     val.forEach((v, k) => m.set(deepClone5(k, map), deepClone5(v, map)))
     return m
   }
-  const clone = Array.isArray(val) ? []: {}
+  const clone = Array.isArray(val) ? [] : {}
   map.set(val, clone);
 
   for (let key of Object.ownKeys(val)) {
@@ -214,4 +214,40 @@ function deepClone6(val, map = new WeapMap) {
     clone[k] = deepClone6(val[k], map)
   }
   return val;
+}
+
+function deepClone7(val, map = new WeapMap()) {
+  if (val === null) return val;
+  if (typeof val !== 'object') return val;
+  if (map.has(val)) return map.get(val);
+
+  if (val instanceof RegExp) {
+    return new RegExp(val)
+  }
+  if (val instanceof Date) {
+    return new Date(val)
+  }
+
+  if (val instanceof Map) {
+    const m = new Map();
+    map.set(val, m);
+    val.forEach((v, k) => map.set(deepClone7(k, map), deepClone7(v, map)))
+    return m
+  }
+
+  if (val instanceof Set) {
+    const s = new Set();
+    map.set(val, s);
+    val.forEach((v) => s.add(deepClone7(v, map)))
+    return s
+  }
+
+  const obj = Array.isArray(val) ? [] : {};
+
+  map.set(val, obj);
+
+  for (let key of Object.ownKeys(val)) {
+    obj[key] = deepClone7(val[key], map)
+  }
+  return obj
 }

@@ -32,6 +32,7 @@ onMounted(() => {
   <nav class="nav">
     <router-link to="/">Home</router-link>
     <router-link to="/about">About</router-link>
+    <router-link to="/stripe">Stripe</router-link>
   </nav>
 
   <!-- 路由出口：匹配到的组件渲染在这里 -->

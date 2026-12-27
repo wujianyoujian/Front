@@ -71,3 +71,30 @@ concurrent(tasks, 2).then(console.log);
     })
   }
 }
+
+function concurrent(tasks, limit) {
+  return new Promise((resolve) => {
+    const results = [];
+    const running = 0;
+    const i = 0;
+
+    function next() {
+      if (running === 0 && i === tasks.length) {
+        resolve(results)
+      }
+      while (running < limit && i < tasks.length) {
+        const idx = i++;
+        running++;
+        tasks[idx]().then((res) => {
+          results[idx] = res;
+        }).catch((err) => {
+          results[idx] = err
+        }).finally(() => {
+          running--;
+          next()
+        })
+      }
+    }
+    next();
+  })
+}

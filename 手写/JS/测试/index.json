@@ -1,0 +1,200 @@
+[
+  {
+    "children": [
+      {
+        "children": [
+          {
+            "componentName": "Input",
+            "id": "node_ocls7bhu6l5",
+            "title": "输入框",
+            "props": {
+              "hasClear": false,
+              "labelTipsIcon": "",
+              "autoFocus": true,
+              "trim": true,
+              "labelTextAlign": "right",
+              "placeholder": "请输入",
+              "value": "",
+              "validation": [
+                {
+                  "type": "required",
+                  "message": "必填"
+                }
+              ],
+              "fieldId": "input_ls7bi6zo",
+              "htmlType": "input",
+              "autoHeight": false,
+              "labelColOffset": 0,
+              "label": "输入框",
+              "labelColSpan": 4,
+              "wrapperColSpan": 0,
+              "rows": 4,
+              "wrapperColOffset": 0,
+              "size": "medium",
+              "labelAlign": "left",
+              "maxLength": 200
+            }
+          }
+        ],
+        "componentName": "FlexItem",
+        "id": "node_ocmrkaugsea",
+        "title": "",
+        "props": {
+          "__style__": {
+            "backgroundColor": "#f1f3f6"
+          },
+          "fieldId": "flexItem_mrkaune2"
+        }
+      },
+      {
+        "children": [
+          {
+            "componentName": "Radio",
+            "id": "node_ocmrkaugse1",
+            "title": "单选",
+            "props": {
+              "labelTextAlign": "right",
+              "value": "1",
+              "fieldId": "radio_mrkaundu",
+              "itemDirection": "hoz",
+              "labelColOffset": 0,
+              "label": "单选",
+              "labelColSpan": 4,
+              "wrapperColSpan": 0,
+              "wrapperColOffset": 0,
+              "size": "medium",
+              "labelAlign": "top",
+              "dataSource": [
+                {
+                  "disable": false,
+                  "text": "选项一",
+                  "value": "1"
+                },
+                {
+                  "disable": false,
+                  "text": "选项二",
+                  "value": "2"
+                },
+                {
+                  "disable": true,
+                  "text": "选项三",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        ],
+        "componentName": "FlexItem",
+        "id": "node_ocmrkaugseb",
+        "title": "",
+        "props": {
+          "fieldId": "flexItem_mrkaune3"
+        }
+      },
+      {
+        "children": [
+          {
+            "componentName": "Select",
+            "id": "node_ocmrkaugse2",
+            "title": "下拉选择",
+            "props": {
+              "mode": "single",
+              "showSearch": false,
+              "autoWidth": true,
+              "labelTextAlign": "right",
+              "placeholder": "请选择",
+              "value": "",
+              "fieldId": "select_mrkaundv",
+              "notFoundContent": "暂无数据",
+              "labelColOffset": 0,
+              "label": "下拉选择",
+              "labelColSpan": 4,
+              "wrapperColSpan": 0,
+              "wrapperColOffset": 0,
+              "size": "medium",
+              "labelAlign": "top",
+              "filterLocal": true,
+              "dataSource": [
+                {
+                  "text": "选项一",
+                  "value": "1"
+                },
+                {
+                  "text": "选项二",
+                  "value": "2"
+                },
+                {
+                  "text": "选项三",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        ],
+        "componentName": "FlexItem",
+        "id": "node_ocmrkaugsec",
+        "title": "",
+        "props": {
+          "__style__": {},
+          "fieldId": "flexItem_mrkaune4"
+        }
+      },
+      {
+        "children": [
+          {
+            "componentName": "Date",
+            "id": "node_ocmrkaugse4",
+            "title": "日期",
+            "props": {
+              "hasClear": true,
+              "labelTipsIcon": "",
+              "labelTextAlign": "right",
+              "placeholder": "请选择",
+              "resetTime": false,
+              "value": "",
+              "fieldId": "date_mrkaundx",
+              "disabledDate": false,
+              "format": "YYYY-MM-DD",
+              "labelColOffset": 0,
+              "label": "日期",
+              "labelColSpan": 4,
+              "wrapperColSpan": 0,
+              "wrapperColOffset": 0,
+              "size": "medium",
+              "labelAlign": "top",
+              "returnType": "timestamp"
+            }
+          }
+        ],
+        "componentName": "FlexItem",
+        "id": "node_ocmrkaugsed",
+        "title": "",
+        "props": {
+          "__style__": {},
+          "fieldId": "flexItem_mrkaune2"
+        }
+      }
+    ],
+    "componentName": "FlexLayout",
+    "id": "node_ocmrkaugse9",
+    "title": "一个测试页面",
+    "props": {
+      "layout": "12:4:4:4",
+      "columnGap": "16px",
+      "rowGap": "16px",
+      "display": "VERTICAL",
+      "fieldId": "flexLayout_mrkaune6"
+    }
+  },
+  {
+    "componentName": "Button",
+    "id": "node_ocmrkaugse3",
+    "title": "主按钮",
+    "props": {
+      "size": "medium",
+      "type": "primary",
+      "content": "确 定",
+      "fieldId": "button_mrkaundw"
+    }
+  }
+]

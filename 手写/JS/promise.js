@@ -293,8 +293,8 @@ class MyPromise1 {
       typeof onRejected === "function"
         ? onRejected
         : (v) => {
-            throw v;
-          };
+          throw v;
+        };
 
     return new MyPromise1((resolve, reject) => {
       const handle = (fn, val) => {
@@ -419,8 +419,8 @@ p.then((res) => {
         typeof onRejected === "function"
           ? onRejected
           : (r) => {
-              throw new Error(r);
-            };
+            throw new Error(r);
+          };
 
       return new MyPromise((resolve, reject) => {
         const handle = (fn, val) => {
@@ -528,8 +528,8 @@ class MyPromise2 {
       typeof onRejected === "function"
         ? onRejected
         : (r) => {
-            throw new Error(r);
-          };
+          throw new Error(r);
+        };
 
     return new MyPromise2((resolve, reject) => {
       const handle = (fn, val) => {
@@ -638,7 +638,7 @@ class MyPromise3 {
   }
 
   then(onFulfilled, onRejected) {
-    onFulfilled = typeof onFulfilled === 'function' ? onFulfilled : (v) => v; 
+    onFulfilled = typeof onFulfilled === 'function' ? onFulfilled : (v) => v;
     onRejected = typeof onRejected === 'function' ? onFulfilled : (r) => {
       throw r
     };
@@ -674,7 +674,7 @@ class MyPromise3 {
   static Reject(r) {
     return new MyPromise3((_, reject) => reject(r))
   }
-  
+
 
   catch(onRejected) {
     return this.then(null, onRejected)
@@ -710,7 +710,7 @@ class MyPromise3 {
 
   static race(promises) {
     return new MyPromise3((resolve, reject) => {
-      
+
       if (!promises.length) return
       promises.forEach(p => {
         MyPromise3.Resolve(p).then(resolve).catch(reject)
@@ -720,9 +720,9 @@ class MyPromise3 {
 
   static allSettled(promises) {
     return new MyPromise3((resolve, reject) => {
-      let result= [];
+      let result = [];
       let count = 0;
-      
+
       if (!promises.length) {
         return resolve([])
       }
@@ -741,20 +741,100 @@ class MyPromise3 {
       })
     })
   }
-  
+
 }
 
-const p2 = new MyPromise3((resolve) => {
-  setTimeout(() => {
-    resolve(12);
-  }, 100);
-});
+// const p2 = new MyPromise3((resolve) => {
+//   setTimeout(() => {
+//     resolve(12);
+//   }, 100);
+// });
 
-p2.then((res) => {
-  console.log(res);
-});
+// p2.then((res) => {
+//   console.log(res);
+// });
 
-console.log("同步");
+// console.log("同步");
 
-const test1 = new Promise()
-test1.catch()
+// const test1 = new Promise()
+// test1.catch()
+
+
+{
+  class MyPromise {
+    constructor(executor) {
+      this.value = undefined;
+      this.reason = undefined;
+      this.state = 'pending';
+
+      this.onFulfilledCallbacks = [];
+      this.onRejectedCallbacks = [];
+
+      const resolve = (val) => {
+        if (this.state === 'pending') {
+          this.value = val;
+          this.state = 'fulfilled';
+
+          this.onFulfilledCallbacks.forEach(fn => fn())
+        }
+      }
+      const reject = (error) => {
+        if (this.state === 'pending') {
+          this.reason = error;
+          this.state = 'rejected';
+
+          this.onRejectedCallbacks.forEach(fn => fn())
+        }
+      }
+
+      try {
+        executor(resolve, reject);
+      } catch (error) {
+        reject(error)
+      }
+    }
+
+    then(onFulfilled, onRejected) {
+      onFulfilled = typeof onFulfilled === 'function' ? onFulfilled : (v) => v;
+      onRejected = typeof onRejected === 'function' ? onRejected : (r) => {
+        throw r
+      }
+
+      return new MyPromise((resolve, reject) => {
+        const handle = (fn, val) => {
+          queueMicrotask(() => {
+            try {
+              const result = fn(val);
+              typeof result.then === 'function' ? result.then(resolve, reject) : resolve(result);
+            } catch (error) {
+              reject(error)
+            }
+          })
+
+          if (this.state === 'pending') {
+            this.onFulfilledCallbacks.push(() => handle(onFulfilled, this.value))
+            this.onRejectedCallbacks.push(() => handle(onRejected, this.reason))
+          }
+
+          if (this.state === 'fulfilled') {
+            handle(onFulfilled, this.value)
+          }
+
+          if (this.state === 'rejected') {
+            handle(onRejected, this.reason)
+          }
+        }
+      });
+
+    }
+  }
+
+  const p = new MyPromise((resolve) => {
+    setTimeout(() => {
+      resolve(12)
+    }, 2000)
+  })
+  p.then((val) => {
+    console.log(val)
+  })
+}

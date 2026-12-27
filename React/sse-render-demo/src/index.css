@@ -1,0 +1,160 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --border: #e6e8ec;
+  --text: #1f2329;
+  --muted: #8a919c;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --danger: #ef4444;
+  --ok: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.stats {
+  font-size: 13px;
+  color: var(--muted);
+}
+.stats b {
+  color: var(--text);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+/* ---------- 布局 ---------- */
+.flex-layout {
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: #fafbfc;
+}
+
+.layout-title {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.flex-item {
+  min-width: 160px;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+/* ---------- 表单字段 ---------- */
+.field {
+  display: flex;
+  gap: 0;
+}
+
+.field-label {
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.required {
+  color: var(--danger);
+  margin-right: 4px;
+}
+
+.field-control {
+  flex: 1;
+  min-width: 0;
+}
+
+/* antd 控件默认不定宽，这里让它们撑满字段容器 */
+.field-control > .ant-input,
+.field-control > .ant-input-affix-wrapper,
+.field-control > .ant-select,
+.field-control > .ant-picker {
+  width: 100%;
+}
+
+/* ---------- 事件日志 ---------- */
+.logs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  max-height: 460px;
+  overflow: auto;
+}
+
+.logs li {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+  color: #3c4252;
+}
+
+@media (max-width: 720px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}

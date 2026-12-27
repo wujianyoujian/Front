@@ -159,3 +159,41 @@ function debounce6(fn, { wait, immediate = true }) {
     }
   }
 }
+
+function deBounce7(fn, { wait, immediate = true }) {
+  let timer = null;
+  return function (...args) {
+    const canNow = !timer && immediate;
+
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      if (!immediate) {
+        fn.apply(this, ...args);
+      }
+    }, wait)
+
+    if (canNow) {
+      fn.apply(this, ...args);
+    }
+  }
+}
+
+function deBounce9(fn, { wait, immediate }) {
+  let timer = null;
+  return function (...args) {
+    const canNow = immediate && !timer;
+
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      if (!immediate) {
+        fn.apply(this, args)
+      }
+    }, wait)
+
+    if (canNow) {
+      fn.apply(this, args)
+    }
+  }
+}

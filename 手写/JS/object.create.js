@@ -4,7 +4,7 @@ function create(proto) {
     Object.setPrototypeOf(obj, null);
     return obj;
   }
-  function F() {}
+  function F() { }
   F.prototype = proto;
   return new F();
 }
@@ -15,7 +15,7 @@ function myCreate(proto) {
     Object.setPrototypeOf(obj, null);
     return obj;
   }
-  function F() {}
+  function F() { }
   F.prototype = proto;
   return new F();
 }
@@ -27,7 +27,7 @@ function objectCreate(proto) {
     return obj;
   }
 
-  function Foo() {}
+  function Foo() { }
 
   Foo.prototype = proto;
 
@@ -40,7 +40,7 @@ function ObjectCreate1(proto) {
     Object.setPrototypeOf(obj, null);
     return obj;
   }
-  function Foo() {}
+  function Foo() { }
   Foo.prototype = proto;
   return new Foo();
 }
@@ -51,7 +51,7 @@ function ObjectCreate(proto) {
     Object.setPrototypeOf(obj, null);
     return obj;
   }
-  function Foo() {}
+  function Foo() { }
   Foo.prototype = proto;
   return new Foo();
 }
@@ -64,8 +64,21 @@ function ObjectCreate2(proto) {
     Object.setPrototypeOf(obj, null);
     return obj
   }
-  function Foo () {}
+  function Foo() { }
 
   Foo.prototype = proto;
+  return new Foo()
+}
+
+function ObjectCreate3(proto) {
+  if (proto == null) {
+    const obj = null;
+    Object.setPrototypeOf(obj, null);
+    return obj
+  }
+  function foo() { }
+
+  foo.prototype = proto;
+
   return new Foo()
 }

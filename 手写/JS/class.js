@@ -144,3 +144,24 @@
   Child.prototype = Object.create(Parent.prototype);
   Child.prototype.constructor = Childƒ
 }
+
+{
+
+  function Parent(name) {
+    this.name = name;
+  }
+
+  Parent.prototype.sayName = function () {
+    console.log(this.sayName)
+  }
+
+  function Child(name, age) {
+    Parent.call(this, name)
+    this.age = age;
+  }
+
+  Child.prototype = Object.create(Parent.prototype)
+
+  Child.prototype.constructor = Child;
+
+}

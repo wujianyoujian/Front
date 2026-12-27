@@ -55,15 +55,27 @@ function removeElements(head: ListNode | null, val: number): ListNode | null {
   // }
   // return dummyNode.next;
 
-  // 递归
-  if (head == null) {
-    return head;
+  // // 递归
+  // if (head == null) {
+  //   return head;
+  // }
+  // head.next = removeElements(head.next, val);
+  // if (head.val == val) {
+  //   return head.next;
+  // }
+  // return head;
+
+  let dummpy = new ListNode(0);
+  dummpy.next = head;
+  let cur: ListNode | null = dummpy;
+  while (cur !== null) {
+    if (cur.next?.val === val) {
+      cur.next = cur.next.next;
+    } else {
+      cur = cur.next;
+    }
   }
-  head.next = removeElements(head.next, val);
-  if (head.val == val) {
-    return head.next;
-  }
-  return head;
+  return dummpy.next;
 }
 
 // @lc code=end

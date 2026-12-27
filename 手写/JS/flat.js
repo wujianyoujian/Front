@@ -110,4 +110,18 @@ function flat5(arr, depth) {
   }, [])
 }
 
-console.log(flat5([1, 2, 3, [3, [10]]], 3))
+function flat6(arr, depth) {
+  if (depth === 0) {
+    return arr
+  }
+  return arr.reduce((acc, cur) => {
+    if (Array.isArray(cur) && depth > 0) {
+      acc.push(...flat6(cur, depth - 1))
+    } else {
+      acc.push(cur)
+    }
+    return acc
+  }, [])
+}
+
+console.log(flat6([1, 2, 3, [3, [10]]], 3))

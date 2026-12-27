@@ -48,3 +48,15 @@ function myNew4(constructor, ...args) {
   const result = constructor.apply(obj, args);
   return result instanceof Object ? result : obj
 }
+
+function myNew5(constructor, ...args) {
+  const obj = Object.create(constructor.prototype);
+  const result = constructor.apply(obj, args);
+  return result instanceof Object ? result : objw
+}
+
+function myNew6(constructor, ...args) {
+  const obj = Object.create(constructor.prototype);
+  const result = constructor.apply(obj, args);
+  return result instanceof Object ? result : obj
+}

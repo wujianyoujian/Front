@@ -72,3 +72,19 @@ class EvenetEmitter {
     return this;
   }
 }
+
+
+class EventEmitter {
+  constructor() {
+    this.events = {}
+  }
+  on(type, fn) {
+    (this.events[type] || []).push(fn);
+  }
+  off(type, fn) {
+    this.events[type] = this.events[type].filter(fn1 => fn1 === fn)
+  }
+  emmit(type, args) {
+    (this.events[type] || []).forEach(fn => fn.apply(this, args))
+  }
+}

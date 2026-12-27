@@ -17,6 +17,11 @@ const router = createRouter({
       // 路由懒加载：访问时才加载组件，减小首屏体积
       component: About,
     },
+    {
+      path: '/stripe',
+      name: 'stripe',
+      component: () => import('../views/Stripe.vue'),
+    },
   ],
 })
 

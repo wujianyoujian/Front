@@ -45,7 +45,7 @@ react 自己封装的一套事件系统，将所有的事件委托到根容器 r
 ### useState 原理
 1. 在 fiber 上  的 memoizedState 的链表上的, 返回 [hook.state, dispath]，
 2. dispath 是在第一次执行创建的，然后持久化存在，每次保持的同一个引用
-3. 每次dispath，都是将当前update，放到 hook 的 queue 上 pending上，先进行计算，看当前，如果不一致，就调度重新渲染
+3. 外部的setState 就是 dispath，都是将当前update，放到 hook 的 queue 上 pending上，每次执行setState 时候，参数为
 4. 在render 阶段，函数组件执行，会执行pending 队列的update，算出最新的值，赋值到 memoizedState 上，然后返回
 
 ### useEffect 原理 和 useEffectLayout 原理

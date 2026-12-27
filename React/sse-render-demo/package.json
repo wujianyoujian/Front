@@ -1,0 +1,31 @@
+{
+  "name": "sse-render-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SSE 流式接收 + 低代码 Schema 逐组件渲染 Demo",
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,WEB -c blue,green \"node server.mjs\" \"vite\"",
+    "server": "node server.mjs",
+    "web": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "antd": "^5.22.5",
+    "dayjs": "^1.11.13",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  },
+  "packageManager": "pnpm@10.31.0"
+}
