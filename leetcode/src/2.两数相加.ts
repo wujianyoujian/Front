@@ -16,67 +16,25 @@
  *     }
  * }
  */
-import ListNode, { NodeListToArray, createNodeList } from './practice/单链表';
 
 function addTwoNumbers(l1: ListNode | null, l2: ListNode | null): ListNode | null {
-  function NodeListToArray(l: ListNode): Array<number> {
-    let node = l;
-    let arr = [];
-    while (node) {
-      arr.push(node.val);
-      node = node.next;
-    }
-    return arr.reverse();
-  }
+  const dump = new ListNode(0);
+  let cur = dump;
+  let carry = 0;
 
-  function createNodeList(arr: Array<number>): ListNode {
-    let Head = new ListNode(arr[0]);
-    let node = Head;
-    let index = 0;
-    while (index < arr.length - 1) {
-      index++;
-      node.next = new ListNode(arr[index]);
-      node = node.next;
-    }
-    return Head;
-  }
+  while (l1 !== null || l2 !== null || carry > 0) {
+    const v1 = l1 ? l1.val : 0;
+    const v2 = l2 ? l2.val : 0;
 
-  let arr1 = NodeListToArray(l1);
-  let arr2 = NodeListToArray(l2);
-  let moreArr;
-  let lessArr;
-  if (arr1.length > arr2.length) {
-    moreArr = arr1;
-    lessArr = arr2;
-  } else {
-    lessArr = arr1;
-    moreArr = arr2;
-  }
+    const sum = v1 + v2 + carry;
 
-  let sgin = 0;
-  let arr = [];
-  for (let i = 0; i < moreArr.length; i++) {
-    let t1 = moreArr[moreArr.length - i - 1];
-    let t2 = lessArr[lessArr.length - i - 1] ?? 0;
-    let temp = t1 + t2 + sgin;
-    if (temp >= 10) {
-      sgin = 1;
-      arr.unshift(temp % 10);
-    } else {
-      sgin = 0;
-      arr.unshift(temp);
-    }
-  }
-  if (sgin === 1) {
-    arr.unshift(1);
-  }
+    carry = Math.floor(sum / 10);
+    cur.next = new ListNode(sum % 10);
+    cur = cur.next;
 
-  let result = createNodeList(arr.reverse());
-  return result;
+    if (l1 !== null) l1 = l1.next;
+    if (l2 !== null) l2 = l2.next;
+  }
+  return dump.next;
 }
 // @lc code=end
-
-let l1 = createNodeList([2, 4, 3]);
-let l2 = createNodeList([5, 6, 4]);
-// NodeListToArray(l1);
-addTwoNumbers(l1, l2);

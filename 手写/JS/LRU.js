@@ -28,12 +28,12 @@ class LRUCache {
 class LRUcache1 {
   constructor(capacity) {
     this.cache = new Map();
-    this.capacity = capacity
+    this.capacity = capacity;
   }
 
   get(key) {
     if (!this.cache.has(key)) {
-      return -1
+      return -1;
     }
     const value = this.cache.get(key);
     this.cache.delete(key);
@@ -54,27 +54,44 @@ class LRUcache1 {
 }
 
 // 淘汰最久没有使用的数据
-// 
-class LRUcache1 {
+//
+class LRUcache2 {
   constructor(capacity) {
     this.cache = new Map();
     this.capacity = capacity;
   }
 
   get(key) {
-    if (!this.cache.has(key)) return -1
-    let value = this.cache.get(key)
-    this.cache.delete(key)
-    this.cache.set(key, value)
-    return value
+    if (!this.cache.has(key)) return -1;
+    let value = this.cache.get(key);
+    this.cache.delete(key);
+    this.cache.set(key, value);
+    return value;
   }
 
   put(key, value) {
     if (this.cache.has(key)) {
-      this.cache.delete(key)
-    } else if (this.cache.size = this.capacity) {
+      this.cache.delete(key);
+    } else if ((this.cache.size = this.capacity)) {
       this.cache.delete(this.cache.keys().next().value);
     }
-    this.cache.set(key, value)
+    this.cache.set(key, value);
   }
 }
+
+class LRUcache3 {
+  constructor(capacity) {
+    this.cache = new Map();
+    this.capacity = capacity;
+  }
+
+  get(key) {}
+  put(key, value) {}
+}
+
+let t = new Map();
+
+t.set("count", 12);
+t.set("count1", 12);
+let keys = t.keys().next().value;
+console.log(t.keys());

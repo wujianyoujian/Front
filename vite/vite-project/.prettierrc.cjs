@@ -5,19 +5,18 @@ module.exports = {
   useTabs: false,
   semi: true,
   singleQuote: false,
-  quoteProps: 'as-needed',
+  quoteProps: "as-needed",
   jsxSingleQuote: false,
-  trailingComma: 'es5',
+  trailingComma: "es5",
   bracketSpacing: true,
   bracketSameLine: false,
-  arrowParens: 'always',
-  endOfLine: 'lf',
+  arrowParens: "always",
 
   // 文件相关
   singleAttributePerLine: false,
-  htmlWhitespaceSensitivity: 'css',
-  proseWrap: 'preserve',
+  htmlWhitespaceSensitivity: "css",
+  proseWrap: "preserve",
 
   // 插件相关
   plugins: [],
-}
+};

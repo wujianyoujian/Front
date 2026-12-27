@@ -1,0 +1,79 @@
+/* ================================================================
+ * index.css — Tailwind CSS v4 全局样式 + 换肤系统
+ *
+ * 核心思路（CSS 变量驱动，运行时即时生效，无需重新编译）：
+ *   换肤只改 ① :root 里的 --primary 一个变量，
+ *   所有 bg-primary-500 / text-primary-300 / ring-primary-* …
+ *   都由 @theme inline 注册成「引用这个变量的表达式」，
+ *   因此变量一换，整站颜色跟着换。
+ * ================================================================ */
+
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+ * ① 深色模式用 .dark class 控制（挂在 <html> 上），而不是跟随系统
+ * ------------------------------------------------------------------ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+ * ② 主题 CSS 变量：亮色 / 深色 两套配置都写在这
+ *    --primary     = 主题色（换肤引擎改的就是它）
+ *    --surface     = 页面底色
+ *    --surface-card= 卡片 / 面板底色
+ *    --ink         = 主文字
+ *    --ink-muted   = 次要文字
+ *    --line        = 边框 / 分隔线
+ * ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --primary: #6366f1;      /* 默认主题色：靛蓝 */
+  --surface: #f6f8fb;
+  --surface-card: #ffffff;
+  --ink: #0f172a;
+  --ink-muted: #64748b;
+  --line: #e2e8f0;
+}
+
+.dark {
+  color-scheme: dark;
+  --primary: #818cf8;      /* 深色模式下的主题色基色（可单独调） */
+  --surface: #0b1220;
+  --surface-card: #111b2e;
+  --ink: #e7edf6;
+  --ink-muted: #93a3b8;
+  --line: rgb(148 163 184 / 0.16);
+}
+
+/* ------------------------------------------------------------------
+ * ③ @theme inline：把上面的 CSS 变量注册成 Tailwind 工具类
+ *    inline 的含义 = 工具类里直接「内联引用」变量的当前值，
+ *    而不是编译期拷贝成固定色值 → 运行时改 --primary 立即生效。
+ *
+ *    深色档位用 color-mix() 往黑色里混，得到比基色更深的 600~950；
+ *    浅色档位往白色里混，得到 50~400 的淡色。一个变量生成整套色阶。
+ * ------------------------------------------------------------------ */
+@theme inline {
+  --color-primary-50:  color-mix(in srgb, var(--primary) 8%,  white);
+  --color-primary-100: color-mix(in srgb, var(--primary) 16%, white);
+  --color-primary-200: color-mix(in srgb, var(--primary) 26%, white);
+  --color-primary-300: color-mix(in srgb, var(--primary) 40%, white);
+  --color-primary-400: color-mix(in srgb, var(--primary) 58%, white);
+  --color-primary-500: var(--primary);
+  --color-primary-600: color-mix(in srgb, var(--primary) 86%, black);
+  --color-primary-700: color-mix(in srgb, var(--primary) 74%, black);
+  --color-primary-800: color-mix(in srgb, var(--primary) 62%, black);
+  --color-primary-900: color-mix(in srgb, var(--primary) 50%, black);
+  --color-primary-950: color-mix(in srgb, var(--primary) 40%, black);
+
+  /* 语义色工具类：bg-surface / text-ink / ring-line … */
+  --color-surface: var(--surface);
+  --color-surface-card: var(--surface-card);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+}
+
+/* 选中文本也用主题色，加强"整站跟随"的观感 */
+::selection {
+  background: color-mix(in srgb, var(--primary) 25%, transparent);
+}

@@ -31,36 +31,27 @@ class TreeNode {
  */
 
 function preorderTraversal(root: TreeNode | null): number[] {
-  // let result: Array<number> = [];
-
-  // function recurrence(node: TreeNode | null, result: Array<number>) {
-  //   if (!node) {
-  //     return result;
-  //   }
+  // let result = [];
+  // // 递归
+  // function dfs(node: TreeNode) {
+  //   if (!node) return;
   //   result.push(node.val);
-  //   recurrence(node.left, result);
-  //   recurrence(node.right, result);
-  //   return result;
+  //   dfs(node.left);
+  //   dfs(node.right);
   // }
+  // dfs(root);
+  // return result;
 
-  // return recurrence(root, result);
-  let result: Array<number> = [];
-  let stack = [];
+  let stack = [root];
+  let result = [];
 
-  if ((root === null)) {
-    return [];
-  }
-  stack.push(root);
+  if (!root) return [];
 
   while (stack.length) {
-    let node: TreeNode = stack.pop();
-    result.push(node.val);
-    if (node.right != null) {
-      stack.push(node.right);
-    }
-    if (node.left != null) {
-      stack.push(node.left);
-    }
+    const node = stack.pop();
+    result.push(node?.val);
+    node?.right && stack.push(node.right);
+    node?.left && stack.push(node.left);
   }
   return result;
 }

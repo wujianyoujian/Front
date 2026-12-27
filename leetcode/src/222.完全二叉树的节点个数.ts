@@ -29,9 +29,7 @@ function countNodes(root: TreeNode | null): number {
   //   }
   //   curry(root);
   //   return nums;
-  if (root == null) return 0;
-  let leftNum = countNodes(root?.left);
-  let rightNum = countNodes(root?.right);
-  return leftNum + rightNum + 1;
+  if (!root) return 0;
+  return countNodes(root.left) + countNodes(root.right) + 1;
 }
 // @lc code=end

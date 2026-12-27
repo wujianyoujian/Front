@@ -162,25 +162,46 @@ function throttle4(fn, wait) {
   };
 }
 
-
 function throttle5(fn, wait) {
   let timer = null;
   let last = 0;
 
   return function (...args) {
-    let now = Date.now()
+    let now = Date.now();
     let remainTime = wait - (now - last);
 
-    clearTimeout(timer)
+    clearTimeout(timer);
 
     if (remainTime < 0) {
       fn.apply(this, args);
-      last = now
+      last = now;
     } else {
       timer = setTimeout(() => {
-        fn.apply(this, args)
-        last = now
-      }, wait)
+        fn.apply(this, args);
+        last = now;
+      }, wait);
     }
-  }
+  };
+}
+
+function throttle12(fn, wait = 300) {
+  let timer = null;
+  let lastTime = 0;
+
+  return function (...args) {
+    let nowTime = Date.now();
+    let remainTime = wait - (nowTime - lastTime);
+
+    clearTimeout(timer);
+
+    if (remainTime < 0) {
+      fn.apply(this, args);
+      lastTime = nowTime;
+    } else {
+      timer = setTimeout(() => {
+        fn.apply(this, args);
+        lastTime = nowTime;
+      }, wait);
+    }
+  };
 }

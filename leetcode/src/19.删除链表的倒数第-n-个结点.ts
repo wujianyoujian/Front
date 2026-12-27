@@ -20,63 +20,24 @@ import ListNode, { createNodeList } from "./practice/单链表";
  */
 
 function removeNthFromEnd(head: ListNode | null, n: number): ListNode | null {
-  //   let size = 0;
-  //   let cur = head;
-  //   if (head?.next == null) {
-  //     return null;
-  //   }
-  //   while (cur) {
-  //     size++;
-  //     cur = cur.next;
-  //   }
-  //   const index = size + 1 - n;
-  //   const dummy = new ListNode();
-  //   dummy.next = head;
-  //   cur = dummy;
-  //   let curIndex = 0;
-  //   while (cur) {
-  //     if (index - 1 === curIndex) {
-  //       cur.next = cur.next?.next;
-  //     } else {
-  //       cur = cur.next;
-  //     }
-  //     curIndex++;
-  //   }
-  //   return dummy.next;
-  // 双指针
-  // let dump = new ListNode(0);
-  // dump.next = head;
-  // let slow = dump;
-  // let fast = dump;
+  let dumy = new ListNode(0);
 
-  // for (let i = 0; i < n + 1; i++) {
-  //   fast = fast?.next;
-  // }
+  dumy.next = head;
 
-  // while (fast !== null) {
-  //   fast = fast?.next;
-  //   slow = slow?.next;
-  // }
-
-  // slow!.next = slow!.next!.next;
-  // return dump.next;
-
-  let dummp = new ListNode(0);
-  dummp.next = head;
-  let slow = dummp;
-  let fast = dummp;
+  let fast = dumy;
+  let slow = dumy;
 
   for (let i = 0; i < n + 1; i++) {
-    fast = fast.next;
+    fast = fast?.next;
   }
 
-  while (fast != null) {
+  while (fast) {
     fast = fast.next;
-    slow = slow.next;
+    slow = slow?.next;
   }
+  slow.next = slow?.next?.next;
 
-  slow.next = slow.next?.next;
-  return dummp.next;
+  return dumy.next;
 }
 // @lc code=end
 

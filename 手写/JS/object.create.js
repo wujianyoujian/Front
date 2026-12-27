@@ -56,16 +56,25 @@ function ObjectCreate(proto) {
   return new Foo();
 }
 
-
-
 function ObjectCreate2(proto) {
-  if (proto = null) {
+  if ((proto = null)) {
     let obj = null;
     Object.setPrototypeOf(obj, null);
-    return obj
+    return obj;
   }
-  function Foo () {}
+  function Foo() {}
 
   Foo.prototype = proto;
-  return new Foo()
+  return new Foo();
+}
+
+function ObjectCreate(proto) {
+  if (proto == null) {
+    let obj = null;
+    Object.setPrototypeOf(obj, null);
+    return obj;
+  }
+  function Foo() {}
+  Foo.prototype = proto;
+  return new Foo();
 }

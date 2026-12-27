@@ -4,6 +4,8 @@
  * [876] 链表的中间结点
  */
 
+import { createNodeList } from "./practice/单链表.ts";
+
 // @lc code=start
 /**
  * Definition for singly-linked list.
@@ -18,12 +20,29 @@
  */
 
 function middleNode(head: ListNode | null): ListNode | null {
+  // let slow = head;
+  // let fast = head;
+  // while (fast != null && fast.next !== null) {
+  //   slow = slow?.next;
+  //   fast = fast.next?.next;
+  // }
+  // return slow;
+  // let slow = head;
+  // let fast = head;
+  // while (fast !== null && fast.next !== null) {
+  //   slow = slow?.next;
+  //   fast = fast.next.next;
+  // }
+  // return slow;
   let slow = head;
   let fast = head;
-  while (fast != null && fast.next !== null) {
+  while (fast && fast.next) {
     slow = slow?.next;
     fast = fast.next?.next;
   }
   return slow;
 }
 // @lc code=end
+
+let result = middleNode(createNodeList([1, 2, 3, 4, 5, 6, 7, 8, 10]));
+console.log(result);

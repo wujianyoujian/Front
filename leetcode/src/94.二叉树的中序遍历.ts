@@ -20,20 +20,26 @@
  */
 
 function inorderTraversal(root: TreeNode | null): number[] {
+  // let result = [];
+  // function dfs(node: TreeNode | null) {
+  //   if (!node) return;
+  //   dfs(node?.left);
+  //   result.push(node.val);
+  //   dfs(node.right);
+  // }
+  // dfs(root);
+  // return result;
+
   let result = [];
   let stack = [];
   let cur = root;
 
-  if (root == null) {
-    return [];
-  }
-
-  while (cur || stack.length > 0) {
+  while (cur || stack.length) {
     while (cur) {
       stack.push(cur);
       cur = cur.left;
     }
-    let node = stack.pop();
+    const node = stack.pop();
     result.push(node?.val);
     cur = node?.right;
   }

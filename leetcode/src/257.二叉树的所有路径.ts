@@ -21,16 +21,16 @@
 
 function binaryTreePaths(root: TreeNode | null): string[] {
   let result: string[] = [];
-  function travel(node: TreeNode | null, path: string) {
-    if (node == null) {
-      return;
-    }
-    path += node.val;
-    if (node?.left == null && node?.right == null) {
+
+  function travel(node, path) {
+    if (!node) return;
+    path = path + node.val;
+
+    if (node.left == null && node.right == null) {
       result.push(path);
     }
-    travel(node?.left || null, path + "->");
-    travel(node?.right || null, path + "->");
+    travel(node.left, path + "->");
+    travel(node.right, path + "->");
   }
   travel(root, "");
   return result;

@@ -20,25 +20,14 @@
  */
 
 function minDepth(root: TreeNode | null): number {
-  let queue = [];
-  let depth = 0;
-  if (root == null) {
-    return 0;
+  if (!root) return 0;
+  if (root.left === null) {
+    return 1 + minDepth(root.right);
   }
-  queue.push(root);
-  while (queue.length > 0) {
-    const size = queue.length;
-    depth++;
-    for (let i = 0; i < size; i++) {
-      const node = queue.shift();
-      if (!node?.left && !node?.right) {
-        return depth;
-      }
-      if (node?.left) queue.push(node.left);
-      if (node?.right) queue.push(node.right);
-    }
+  if (root.right === null) {
+    return 1 + minDepth(root.left);
   }
-  return depth;
+  return 1 + Math.min(minDepth(root.left), minDepth(root.right));
 }
 // @lc code=end
 

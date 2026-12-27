@@ -137,25 +137,43 @@ function debounce5(fn, { wait, immediate }) {
   };
 }
 
-
-
-
 function debounce6(fn, { wait, immediate = true }) {
-  let timer = null
+  let timer = null;
   return function (...args) {
     const canNow = !timer && immediate;
 
     clearTimeout(timer);
 
     timer = setTimeout(() => {
-      timer = null
+      timer = null;
       if (!immediate) {
-        fn.apply(this, args)
+        fn.apply(this, args);
       }
-    }, wait)
+    }, wait);
 
     if (canNow) {
-      fn.apply(this, args)
+      fn.apply(this, args);
     }
-  }
+  };
+}
+
+function deBounce(fn, { wait = 300, immediate }) {
+  let timer = null;
+
+  return function (...args) {
+    let canNow = immediate && !timer;
+
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      timer = null;
+      if (!immediate) {
+        fn.apply(this, args);
+      }
+    }, wait);
+
+    if (canNow) {
+      fn.apply(this, args);
+    }
+  };
 }

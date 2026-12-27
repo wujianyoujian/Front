@@ -35,7 +35,7 @@ function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
   //   return true;
   function isCompare(left: TreeNode | null, right: TreeNode | null): boolean {
     if (left == null && right == null) return true;
-    if (left == null || right === null) return false;
+    if (left == null || right == null) return false;
     if (left.val !== right.val) return false;
 
     return isCompare(left.left, right.left) && isCompare(left.right, right.right);

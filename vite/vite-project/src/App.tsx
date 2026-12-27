@@ -3,6 +3,7 @@
 // import { Suspense } from "react";
 import Index from "@src/pages/index";
 import Second from "@src/pages/second";
+import Third from "@src/pages/third";
 import { BrowserRouter, Link, Outlet, Routes } from "./MyRoute";
 import type { RouteConfig } from "./MyRoute/interface";
 
@@ -44,6 +45,10 @@ const routes: RouteConfig[] = [
       {
         path: "second",
         element: <Second />,
+      },
+      {
+        path: "third",
+        element: <Third />,
       },
     ],
   },

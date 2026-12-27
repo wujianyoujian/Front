@@ -20,33 +20,30 @@
  */
 
 function levelOrder(root: TreeNode | null): number[][] {
-  //   let queue = [];
-  //   let result = [];
-  //   if (root == null) {
-  //     return [];
+  // let queue = [root];
+  // let result = [];
+
+  // if (root == null) {
+  //   return [];
+  // }
+
+  // while (queue.length) {
+  //   let cur = [];
+  //   let size = queue.length;
+  //   for (let i = 0; i < size; i++) {
+  //     const node = queue.shift();
+
+  //     cur.push(node?.val);
+  //     node?.left && queue.push(node?.left);
+  //     node?.right && queue.push(node?.right);
   //   }
-  //   queue.push(root);
-  //   while (queue.length) {
-  //     let size = queue.length;
-  //     let cur = [];
-  //     for (let i = 0; i < size; i++) {
-  //       let node: TreeNode = queue.shift();
-  //       cur.push(node.val);
-  //       if (node?.left) {
-  //         queue.push(node?.left);
-  //       }
-  //       if (node?.right) {
-  //         queue.push(node?.right);
-  //       }
-  //     }
-  //     result.push(cur);
-  //   }
-  //   return result;
+  //   result.push(cur);
+  // }
+  // return result;
   let result: number[][] = [];
-  function dfs(node: TreeNode | null, level: number) {
-    if (node == null) {
-      return;
-    }
+
+  function dfs(node, level) {
+    if (!node) return;
     if (!result[level]) {
       result[level] = [];
     }

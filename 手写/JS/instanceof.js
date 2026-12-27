@@ -122,16 +122,30 @@ function myInstanceof2(obj, constructor) {
 // }
 
 function myInstanceof4(obj, construcotor) {
-  if (obj == null || (typeof obj !== 'function' && typeof obj !== 'object')) return false
+  if (obj == null || (typeof obj !== "function" && typeof obj !== "object")) return false;
 
   let proto = Object.getPrototypeOf(obj);
   while (proto) {
     if (proto === construcotor.prototype) {
-      return true
+      return true;
     }
-    proto = Object.getPrototypeOf(proto)
+    proto = Object.getPrototypeOf(proto);
   }
-  return false
+  return false;
+}
+
+function myInstanceof(obj, constructor) {
+  if (obj == null || (typeof obj !== "function" && typeof obj !== "object")) return false;
+
+  let proto = Object.getPrototypeOf(obj);
+
+  while (proto) {
+    if (proto === constructor.prototype) {
+      return true;
+    }
+    proto = Object.getPrototypeOf(proto);
+  }
+  return true;
 }
 
 console.log(myInstanceof4(null, Array));
