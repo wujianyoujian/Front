@@ -22,32 +22,22 @@
  */
 
 function connect(root: _Node | null): _Node | null {
-  let queue = [];
-
-  if (root == null) {
-    return root;
+  let queue = [root];
+  if (!root) {
+    return null;
   }
-  queue.push(root);
+
   root.next = null;
-  while (queue.length > 0) {
+  while (queue.length) {
     let size = queue.length;
     for (let i = 0; i < size; i++) {
-      let node: _Node = queue.shift();
+      let node = queue.shift();
+
       node.next = i < size - 1 ? queue[0] : null;
-      if (node.left) {
-        queue.push(node.left);
-      }
-      if (node.right) {
-        queue.push(node.right);
-      }
+
+      node.left && queue.push(node.left);
+      node.right && queue.push(node.right);
     }
-    // for (let i = 0; i < queue.length; i++) {
-    //   if (i < queue.length - 1) {
-    //     queue[i].next = queue[i + 1];
-    //   } else {
-    //     queue[i].next = null;
-    //   }
-    // }
   }
   return root;
 }

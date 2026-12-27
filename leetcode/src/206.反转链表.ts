@@ -4,7 +4,7 @@
  * [206] 反转链表
  */
 
-import ListNode, { createNodeList } from "./practice/单链表";
+import ListNode, { createNodeList } from "./practice/单链表.ts";
 
 // @lc code=start
 /**
@@ -56,31 +56,39 @@ function reverseList(head: ListNode | null): ListNode | null {
   // head.next.next = head;
   // head.next = null;
   // return newHead;
+  // 1 -> 2 yebu 3 -> 4
+  // null <- 1 2 -> 3 -> 4
+  // null <- 1 <- 2 3 -> 4
+  // let cur = head;
+  // let pre = null;
+  // while (cur && cur.next) {
+  //   let temp = cur.next;
+  //   cur.next = pre;
+  //   pre = cur;
+  //   cur = temp;
+  // }
+  // return pre;
+  // null 1 2 3 5
 
-  // 1 -> 2 -> 3 -> 4
-  // 1 -> null  2 -> 3 -> 4
-  // null <- 1 <- 2  3 -> 4
   // let pre = null;
   // let cur = head;
-  // while(cur !== null) {
-  //   let temp = cur.next;
-  //   cur.next = pre
+  // while (cur !== null) {
+  //   const next = cur.next;
+  //   cur.next = pre;
   //   pre = cur;
-  //   cur = temp
+  //   cur = next;
   // }
-  // return pre
-
-  if (head == null || head?.next == null) {
-      return head;
+  // return pre;
+  if (head == null || head.next === null) {
+    return head;
   }
   const newHead = reverseList(head.next);
   head.next.next = head;
-  head.next = null
-  return newHead
-
+  head.next = null;
+  return newHead;
 }
 // @lc code=end
 
 let l = createNodeList([1, 2, 3, 4, 5]);
-
-console.log(reverseList(l));
+let result = reverseList(l);
+console.log(result);

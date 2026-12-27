@@ -30,12 +30,15 @@ function detectCycle(head: ListNode | null): ListNode | null {
   //     cur = cur.next;
   //   }
   //   return null;
-  let fast = head;
+
   let slow = head;
+  let fast = head;
+
   while (fast && fast.next) {
+    slow = slow?.next;
     fast = fast.next.next;
-    slow = slow.next;
-    if (fast == slow) {
+
+    if (fast === slow) {
       slow = head;
       while (slow !== fast) {
         slow = slow?.next;

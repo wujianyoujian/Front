@@ -36,8 +36,7 @@ function maxDepth(root: TreeNode | null): number {
 
   //   dfs(root, 0);
   //   return result.length;
-
-  if (root === null) return 0;
+  if (!root) return 0;
   return Math.max(maxDepth(root.left), maxDepth(root.right)) + 1;
 }
 // @lc code=end

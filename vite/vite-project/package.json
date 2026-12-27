@@ -16,12 +16,14 @@
   },
   "dependencies": {
     "@arco-design/web-react": "^2.66.15",
+    "@tailwindcss/vite": "^4.3.3",
     "antd": "^6.4.3",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.20",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router-dom": "^7.15.1"
+    "react-router-dom": "^7.15.1",
+    "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",

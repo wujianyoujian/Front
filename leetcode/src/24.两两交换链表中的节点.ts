@@ -90,22 +90,38 @@ function swapPairs(head: ListNode | null): ListNode | null {
 
   //(0) 2 -> 1 -> 3 -> 4 -> 5
 
-  let dummpy = new ListNode(0);
-  dummpy.next = head;
-  let cur = dummpy;
+  // let dumpy = new ListNode(0);
+  // dumpy.next = head;
+  // let cur = dumpy;
 
-  while(cur && cur.next && cur.next.next) {
-    let first = cur.next;
-    let second = first.next;
+  // while (cur && cur.next) {
+  //   let first = cur.next;
+  //   let second = first.next;
 
-    first.next = second.next;
+  //   first.next = second?.next;
+  //   second.next = first;
+
+  //   cur.next = second;
+  //   cur = first;
+  // }
+  // return dumpy.next;
+
+  let dumpy = new ListNode(0);
+  dumpy.next = head;
+  let pre = dumpy;
+
+  while (pre && pre?.next && pre.next.next) {
+    let first = pre.next;
+    let second = first?.next;
+
+    // null 1 2 3 4 5
+    // null 2 1 3 4 5
+    first.next = second?.next;
     second.next = first;
-
-    cur.next = second;
-    cur = first;
+    pre.next = second;
+    pre = first;
   }
-  return dummpy.next
-  
+  return dumpy.next;
 }
 // @lc code=end
 swapPairs(createNodeList([1, 2, 3, 4, 5, 7]));

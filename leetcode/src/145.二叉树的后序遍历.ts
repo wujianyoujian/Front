@@ -20,33 +20,15 @@
  */
 
 function postorderTraversal(root: TreeNode | null): number[] {
-  let result: Array<number> = [];
+  let result = [];
 
-  // function dfs(node: TreeNode | null) {
-  //   if (node == null) {
-  //     return;
-  //   }
-  //   dfs(node.left);
-  //   dfs(node.right);
-  //   result.push(node.val);
-  // }
-  // dfs(root);
-  // return result;
-  let stack = [];
-  if (root == null) {
-    return [];
+  function dfs(node) {
+    if (!node) return;
+    dfs(node.left);
+    dfs(node.right);
+    result.push(node.val);
   }
-  stack.push(root);
-  while (stack.length > 0) {
-    let node = stack.pop();
-    result.push(node?.val);
-    if (node.left !== null) {
-      stack.push(node.left);
-    }
-    if (node.right !== null) {
-      stack.push(node.right);
-    }
-  }
-  return result.reverse();
+  dfs(root);
+  return result;
 }
 // @lc code=end

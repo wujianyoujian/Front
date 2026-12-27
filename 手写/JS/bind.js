@@ -64,28 +64,14 @@ Function.prototype.myBind = function (context, ...args) {
     return fn.apply(this instanceof bound ? this : context, args.concat(preArgs));
   }
   Bound.prototype = Object.create(fn.prototype);
-  return Bound
-}
-
+  return Bound;
+};
 
 Function.prototype.myBind = function (context, ...args) {
   const fn = this;
   function Bound(...preArgs) {
-    return fn.apply(this instanceof Bound ? this : context, args.concat(preArgs));
+    return fn.apply(this instanceof bound ? this : context, args.concat(preArgs));
   }
-
   Bound.prototype = Object.create(fn.prototype);
-  return Bound
-}
-
-
-
-
-Function.prototype.myBind = function (context, ...preArgs) {
-  const fn = this;
-  function Bound(...args) {
-    return fn.apply(this instanceof Bound ? this : context, args.concat(preArgs))
-  }
-  Bound.prototype = Object.create(fn.prototype)
   return Bound;
-}
+};

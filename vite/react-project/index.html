@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>react-project · 主题换肤演示</title>
+    <script>
+      /* 首屏防闪烁：在 React 渲染前先套用本地保存的主题 */
+      try {
+        if (localStorage.getItem("theme-mode") === "dark") document.documentElement.classList.add("dark")
+        var c = localStorage.getItem("theme-primary")
+        if (c) document.documentElement.style.setProperty("--primary", c)
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

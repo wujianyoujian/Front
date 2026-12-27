@@ -26,6 +26,14 @@ function getIntersectionNode(headA: ListNode | null, headB: ListNode | null): Li
   //   }
   //   return pa;
 
+  // let pa = headA;
+  // let pb = headB;
+  // while(pa !== pb) {
+  //   pa = pa === null ? headB : pa.next;
+  //   pb = pb === null ? headA : pb.next
+  // }
+  // return pa
+
   // hash 值解法
   let visitSet = new Set();
   let cur = headA;

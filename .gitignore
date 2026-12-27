@@ -8,6 +8,8 @@ build/
 # IDE
 .idea/
 .vscode/
+# 保留 leetcode 的调试与任务配置
+!leetcode/.vscode/
 
 # Test coverage
 coverage/

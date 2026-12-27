@@ -121,34 +121,32 @@ function myInstanceof2(obj, constructor) {
 //   return false
 // }
 
-// function myInstanceof4(obj, construcotor) {
-//   if (obj == null || (typeof obj !== 'function' && typeof obj !== 'object')) return false
+function myInstanceof4(obj, construcotor) {
+  if (obj == null || (typeof obj !== "function" && typeof obj !== "object")) return false;
 
-//   let proto = Object.getPrototypeOf(obj);
-//   while (proto) {
-//     if (proto === construcotor.prototype) {
-//       return true
-//     }
-//     proto = Object.getPrototypeOf(proto)
-//   }
-//   return false
-// }
-
-
-function myInstanceof(obj, constructor) {
-  if (obj == null || typeof obj !== 'object' && typeof obj !== 'function') return false;
-
-  const proto = Object.getPrototypeOf(obj)
-
+  let proto = Object.getPrototypeOf(obj);
   while (proto) {
-    if (proto == constructor.prototype) {
-      return true
+    if (proto === construcotor.prototype) {
+      return true;
     }
     proto = Object.getPrototypeOf(proto);
   }
-  return false
+  return false;
 }
 
+function myInstanceof(obj, constructor) {
+  if (obj == null || (typeof obj !== "function" && typeof obj !== "object")) return false;
+
+  let proto = Object.getPrototypeOf(obj);
+
+  while (proto) {
+    if (proto === constructor.prototype) {
+      return true;
+    }
+    proto = Object.getPrototypeOf(proto);
+  }
+  return true;
+}
 
 console.log(myInstanceof4(null, Array));
 console.log(myInstanceof4([], Array));

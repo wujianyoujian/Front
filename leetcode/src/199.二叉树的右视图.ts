@@ -20,20 +20,29 @@
  */
 
 function rightSideView(root: TreeNode | null): number[] {
-  let result: number[] = [];
+  // 每一层最右边的数字
+
+  let result = [];
   let temp: number[][] = [];
-  function dfs(node: TreeNode | null, level: number) {
-    if (node == null) {
-      return null;
-    }
-    if (!temp[level]) {
-      temp[level] = [];
-    }
-    temp[level].push(node.val);
-    dfs(node.left, level + 1);
-    dfs(node.right, level + 1);
+  let queue = [root];
+
+  if (!root) {
+    return [];
   }
-  dfs(root, 0);
+
+  while (queue.length) {
+    let size = queue.length;
+
+    let cur: number[] = [];
+    for (let i = 0; i < size; i++) {
+      let node = queue.shift();
+      cur.push(node?.val);
+      node?.left && queue.push(node.left);
+      node?.right && queue.push(node.right);
+    }
+    temp.push(cur);
+  }
+
   for (let i = 0; i < temp.length; i++) {
     result.push(temp[i][temp[i].length - 1]);
   }

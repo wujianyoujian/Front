@@ -33,7 +33,7 @@ function removeDuplicates(nums: number[]): number {
   let fastIndex = 0;
 
   for (; fastIndex < nums.length; fastIndex++) {
-    if (nums[fastIndex] != nums[slowIndex]) {
+    if (nums[fastIndex] !== nums[slowIndex]) {
       slowIndex++;
       nums[slowIndex] = nums[fastIndex];
     }

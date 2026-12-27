@@ -20,14 +20,14 @@
  */
 
 function invertTree(root: TreeNode | null): TreeNode | null {
-  if (root == null) {
-    return null;
-  }
-  const temp = root.right;
+  if (!root) return null;
+
+  let temp = root.right;
   root.right = root.left;
   root.left = temp;
   invertTree(root.left);
   invertTree(root.right);
+
   return root;
 }
 // @lc code=end
